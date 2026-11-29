@@ -127,7 +127,7 @@
         <ul>
           <li><b>天气卡片</b>：<code>myip.ipip.net</code>（IP 定位）、<code>photon.komoot.io</code> 或 <code>geocoding-api.open-meteo.com</code>（城市名解析，后者是备用）、<code>api.open-meteo.com</code>（天气数据）。</li>
           <li><b>AI 帮搜 / AI 找网址</b>：只有你主动使用时，才会把搜索词或引擎名发给你在设置里填写的 API 服务商。任何 OpenAI 兼容服务都可以，DeepSeek 只是默认示例；首次连接新的服务商时，扩展会请求该域名的访问权限。Key 由你自己提供。</li>
-          <li><b>图片反查</b>：只有你主动点击「以图搜图」时，才会访问 <code>sogou.com</code> 或 <code>yandex.ru</code>。</li>
+          <li><b>图片反查</b>：默认关闭。你需要在设置页手动开启搜狗或 Yandex 识图；开启后，只有你主动点击「以图搜图」并选择图片时，才会访问 <code>sogou.com</code> 或 <code>yandex.ru</code>。</li>
           <li><b>搜索引擎</b>：你选择的引擎会把搜索词直接提交给对应站点。</li>
         </ul>
         <p>这些请求都由对应服务的隐私政策约束，开发者不经过、不记录、不中转。</p>
@@ -139,21 +139,32 @@
           <li>不读取浏览历史，不访问与功能无关的网站</li>
         </ul>
 
-        <h2>4. 你的控制权</h2>
+        <h2>4. 保存多久</h2>
+        <ul>
+          <li>设置、快捷入口、自定义配色：一直保存在本机，直到你修改、清除或卸载</li>
+          <li>搜索历史：只保留最近若干条（上限可在设置里调整），超出后自动丢弃最旧的</li>
+          <li>天气读数：缓存 30 分钟后重新获取，不做长期保存</li>
+          <li>以图搜图上传的图片与 AI 帮搜的提问：不保存，用完即走</li>
+        </ul>
+
+        <h2>5. 你的控制权</h2>
         <ul>
           <li>设置页可以清空搜索历史、删除自定义引擎、清空 AI Key</li>
+          <li>以图搜图默认关闭，只有你在设置页手动开启后，图片才会发给搜狗或 Yandex</li>
+          <li>天气可以固定城市，或直接关掉整张卡片；关掉后不再发出任何定位请求</li>
           <li>卸载扩展会删除全部本地数据</li>
           <li>不想要天气或 AI 功能，可以完全不用，扩展其余部分照常工作</li>
         </ul>
 
-        <h2>5. 儿童</h2>
+        <h2>6. 儿童</h2>
         <p>本扩展不面向 13 岁以下儿童，也不会有意收集儿童的信息。</p>
 
-        <h2>6. 政策变更</h2>
+        <h2>7. 政策变更</h2>
         <p>如果数据处理方式发生变化，会更新本页并修改顶部的「最后更新」日期。</p>
 
-        <h2>7. 联系方式</h2>
-        <p>如有疑问，请通过 Edge 加载项商店详情页的「支持」入口联系开发者。</p>
+        <h2>8. 开发者与联系方式</h2>
+        <p>本扩展由个人开发者 <b>M-65535</b> 开发与维护，没有公司实体、没有服务器。</p>
+        <p>如有疑问、数据相关的请求或投诉，请通过 Edge 加载项商店详情页的「支持」入口，或在项目仓库提交 issue 联系开发者。</p>
       </div>
 
       <!-- ── English ──────────────────────────────────────────── -->
@@ -180,7 +191,7 @@
         <ul>
           <li><b>Weather card</b>: <code>myip.ipip.net</code> (IP-based location), <code>photon.komoot.io</code> or, as a fallback, <code>geocoding-api.open-meteo.com</code> (city name to coordinates), <code>api.open-meteo.com</code> (forecast data).</li>
           <li><b>AI search</b>: only when you use it, the search terms or engine name go to the API provider you configured in settings. Any OpenAI-compatible service works; DeepSeek is only the default example. The extension asks for permission for a new provider's domain the first time you connect to it. The key is yours.</li>
-          <li><b>Reverse image search</b>: visiting <code>sogou.com</code> or <code>yandex.ru</code> happens only when you click "search by image".</li>
+          <li><b>Reverse image search</b>: off by default. You enable Sogou or Yandex in settings first; after that, <code>sogou.com</code> or <code>yandex.ru</code> is contacted only when you click "search by image" and pick a file.</li>
           <li><b>Search engines</b>: the engine you pick receives your search terms directly.</li>
         </ul>
         <p>These requests are governed by the privacy policy of the service concerned. The developer does not relay, log or intermediate them.</p>
@@ -192,21 +203,32 @@
           <li>No reading of your browsing history and no access to sites unrelated to the features</li>
         </ul>
 
-        <h2>4. Your control</h2>
+        <h2>4. How long it is kept</h2>
+        <ul>
+          <li>Settings, shortcuts and custom colours stay on your device until you change, clear or uninstall</li>
+          <li>Search history keeps only the most recent entries (the cap is adjustable); older ones fall off</li>
+          <li>Weather readings are cached for 30 minutes and refetched, not kept long term</li>
+          <li>Images sent for reverse search and AI search prompts are not stored at all</li>
+        </ul>
+
+        <h2>5. Your control</h2>
         <ul>
           <li>Settings can clear search history, delete custom engines and erase the AI key</li>
+          <li>Reverse image search is off by default; images go to Sogou or Yandex only after you enable it in settings</li>
+          <li>You can pin a city for weather, or turn the whole card off; with it off no location request is made</li>
           <li>Uninstalling the extension deletes all local data</li>
           <li>If you do not want weather or AI, you can simply not use them; the rest keeps working</li>
         </ul>
 
-        <h2>5. Children</h2>
+        <h2>6. Children</h2>
         <p>The extension is not directed at children under 13 and does not intentionally collect their information.</p>
 
-        <h2>6. Changes to this policy</h2>
+        <h2>7. Changes to this policy</h2>
         <p>If how data is handled changes, this page will be updated and the "last updated" date at the top revised.</p>
 
-        <h2>7. Contact</h2>
-        <p>For questions, please use the "Support" entry on the extension's Microsoft Edge Add-ons listing.</p>
+        <h2>8. Developer and contact</h2>
+        <p>The extension is built and maintained by an individual developer, <b>M-65535</b>. There is no company entity and no server.</p>
+        <p>For questions, data requests or complaints, use the "Support" entry on the extension's Microsoft Edge Add-ons listing, or open an issue in the project repository.</p>
       </div>
 
       <footer>
